@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Docinho da Tia Lúcia | Doces Artesanais</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #4a1d29;
+            background: #fffafb;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+
+        /* =====================================================
+           VARIÁVEIS
+        ===================================================== */
+
+        :root {
+            --vermelho: #b51f3c;
+            --vermelho-escuro: #86162d;
+            --rosa: #e95d7b;
+            --rosa-claro: #fce1e7;
+            --rosa-suave: #fff1f4;
+            --branco: #ffffff;
+            --creme: #fffaf8;
+            --texto: #4a1d29;
+            --texto-claro: #76505a;
+            --dourado: #c79554;
+            --sombra: 0 20px 50px rgba(115, 24, 48, 0.12);
+            --raio: 24px;
+        }
+
+
+        /* =====================================================
+           HEADER / NAVBAR
+        ===================================================== */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(181, 31, 60, 0.08);
+            transition: 0.3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 8px 30px rgba(115, 24, 48, 0.10);
+        }
+
+        .navbar {
+            width: min(1200px, 92%);
+            height: 82px;
+            margin: auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-symbol {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--vermelho);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 7px 18px rgba(181, 31, 60, 0.25);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text strong {
+            font-family: 'Playfair Display', serif;
+            color: var(--vermelho);
+            font-size: 21px;
+            line-height: 1;
+        }
+
+        .logo-text span {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--texto-claro);
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            position: relative;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--texto);
+            transition: 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+            width: 0;
+            height: 2px;
+            background: var(--rosa);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--vermelho);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-order {
+            background: var(--vermelho);
+            color: white !important;
+            padding: 13px 20px;
+            border-radius: 50px;
+        }
+
+        .nav-order:hover {
+            background: var(--vermelho-escuro);
+        }
+
+        .nav-order::after {
+            display: none;
+        }
+
+        .menu-button {
+            display: none;
+            border: none;
+            background: none;
+            color: var(--vermelho);
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            min-height: 100vh;
+            padding: 150px 5% 80px;
+
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(circle at 90% 20%, #ffdfe7 0%, transparent 28%),
+                radial-gradient(circle at 10% 80%, #ffecef 0%, transparent 30%),
+                var(--branco);
+
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 480px;
+            height: 480px;
+            border-radius: 50%;
+            background: var(--rosa-suave);
+            right: -180px;
+            top: 100px;
+            z-index: 0;
+        }
+
+        .hero-content {
+            width: min(1200px, 100%);
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 70px;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text {
+            animation: fadeUp 0.9s ease forwards;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 8px 15px;
+            border-radius: 50px;
+
+            background: var(--rosa-suave);
+            color: var(--vermelho);
+
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+
+            margin-bottom: 24px;
+        }
+
+        .eyebrow::before {
+            content: '♥';
+            color: var(--rosa);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 6vw, 76px);
+            line-height: 1.04;
+            color: var(--vermelho-escuro);
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--rosa);
+            font-style: italic;
+        }
+
+        .hero-description {
+            max-width: 550px;
+            color: var(--texto-claro);
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            padding: 16px 25px;
+            border-radius: 50px;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--vermelho);
+            color: white;
+            box-shadow: 0 12px 25px rgba(181, 31, 60, 0.22);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: var(--vermelho-escuro);
+            box-shadow: 0 15px 30px rgba(181, 31, 60, 0.28);
+        }
+
+        .btn-secondary {
+            border: 1.5px solid #edb8c3;
+            color: var(--vermelho);
+            background: white;
+        }
+
+        .btn-secondary:hover {
+            background: var(--rosa-suave);
+            transform: translateY(-3px);
+        }
+
+        /* HERO IMAGE */
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .hero-photo {
+            width: min(510px, 100%);
+            height: 570px;
+            object-fit: cover;
+            border-radius: 250px 250px 30px 30px;
+
+            box-shadow: var(--sombra);
+        }
+
+        .hero-badge {
+            position: absolute;
+            left: -20px;
+            bottom: 45px;
+
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+
+            background: var(--vermelho);
+            color: white;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            border: 7px solid white;
+            box-shadow: 0 15px 35px rgba(181, 31, 60, 0.25);
+        }
+
+        .hero-badge strong {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+        }
+
+        .hero-badge span {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 3px;
+        }
+
+
+        /* =====================================================
+           SEÇÃO INTRO
+        ===================================================== */
+
+        .section {
+            padding: 100px 5%;
+        }
+
+        .section-container {
+            width: min(1200px, 100%);
+            margin: auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 55px;
+        }
+
+        .section-heading small {
+            color: var(--rosa);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--vermelho-escuro);
+            font-size: clamp(34px, 4vw, 50px);
+            margin: 10px 0 17px;
+        }
+
+        .section-heading p {
+            color: var(--texto-claro);
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           SOBRE A TIA LÚCIA
+        ===================================================== */
+
+        .about {
+            background: var(--rosa-suave);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .about-images {
+            position: relative;
+            min-height: 500px;
+        }
+
+        .about-main-image {
+            width: 80%;
+            height: 470px;
+            object-fit: cover;
+            border-radius: 30px;
+            box-shadow: var(--sombra);
+        }
+
+        .about-small-image {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+
+            width: 48%;
+            height: 220px;
+            object-fit: cover;
+
+            border: 9px solid var(--rosa-suave);
+            border-radius: 25px;
+            box-shadow: var(--sombra);
+        }
+
+        .about-content small {
+            color: var(--rosa);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--vermelho-escuro);
+            font-size: clamp(35px, 4vw, 52px);
+            line-height: 1.15;
+            margin: 12px 0 20px;
+        }
+
+        .about-content p {
+            color: var(--texto-claro);
+            line-height: 1.8;
+            margin-bottom: 17px;
+        }
+
+        .signature {
+            margin-top: 25px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 27px;
+            color: var(--vermelho);
+        }
+
+
+        /* =====================================================
+           DIFERENCIAIS
+        ===================================================== */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px 30px;
+            border-radius: var(--raio);
+            border: 1px solid #f5d8df;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sombra);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 17px;
+            background: var(--rosa-suave);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: var(--vermelho);
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--vermelho-escuro);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--texto-claro);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           PRODUTOS EM DESTAQUE
+        ===================================================== */
+
+        .products-section {
+            background: white;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            overflow: hidden;
+            background: white;
+            border-radius: var(--raio);
+            border: 1px solid #f2d8de;
+            transition: 0.35s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sombra);
+        }
+
+        .product-image {
+            height: 280px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.06);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+
+            padding: 7px 12px;
+            border-radius: 30px;
+
+            background: white;
+            color: var(--vermelho);
+
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-info h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--vermelho-escuro);
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: var(--texto-claro);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .product-link {
+            color: var(--rosa);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .product-link:hover {
+            color: var(--vermelho);
+        }
+
+
+        /* =====================================================
+           BANNER / CTA
+        ===================================================== */
+
+        .cta-section {
+            padding: 30px 5% 100px;
+            background: white;
+        }
+
+        .cta {
+            width: min(1200px, 100%);
+            margin: auto;
+
+            min-height: 330px;
+            padding: 55px;
+
+            border-radius: 35px;
+            overflow: hidden;
+
+            position: relative;
+
+            background:
+                linear-gradient(120deg, rgba(134,22,45,0.95), rgba(181,31,60,0.82)),
+                url("https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1400&q=85");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+
+            color: white;
+        }
+
+        .cta-content {
+            max-width: 650px;
+        }
+
+        .cta small {
+            color: #ffdce5;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 2px;
+            font-size: 11px;
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.15;
+            margin: 12px 0;
+        }
+
+        .cta p {
+            color: #ffeaf0;
+            line-height: 1.7;
+            max-width: 570px;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--vermelho);
+            flex-shrink: 0;
+        }
+
+        .cta .btn:hover {
+            background: var(--rosa-suave);
+            transform: translateY(-3px);
+        }
+
+
+        /* =====================================================
+           CONTATO
+        ===================================================== */
+
+        .contact {
+            background: var(--creme);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contact-text small {
+            color: var(--rosa);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 11px;
+        }
+
+        .contact-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 46px;
+            color: var(--vermelho-escuro);
+            margin: 10px 0 17px;
+        }
+
+        .contact-text > p {
+            color: var(--texto-claro);
+            line-height: 1.7;
+            max-width: 500px;
+            margin-bottom: 28px;
+        }
+
+        .contact-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 14px;
+            background: var(--rosa-suave);
+            color: var(--vermelho);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-item div:last-child {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-item strong {
+            font-size: 13px;
+            color: var(--vermelho-escuro);
+        }
+
+        .contact-item span {
+            color: var(--texto-claro);
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 38px;
+            border-radius: 30px;
+            box-shadow: var(--sombra);
+        }
+
+        .contact-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--vermelho-escuro);
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            color: var(--texto-claro);
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .contact-card .btn {
+            width: 100%;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            background: #661124;
+            color: white;
+            padding: 60px 5% 25px;
+        }
+
+        .footer-container {
+            width: min(1200px, 100%);
+            margin: auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 60px;
+            padding-bottom: 45px;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .footer-brand .logo-text strong {
+            color: white;
+        }
+
+        .footer-brand .logo-text span {
+            color: #eebac6;
+        }
+
+        .footer-brand p {
+            color: #e8bbc5;
+            font-size: 13px;
+            line-height: 1.7;
+            max-width: 350px;
+            margin-top: 18px;
+        }
+
+        .footer-column h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #e8bbc5;
+            font-size: 13px;
+            margin-bottom: 11px;
+            transition: 0.2s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding-top: 25px;
+
+            color: #dba7b4;
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           ANIMAÇÕES
+        ===================================================== */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+
+        /* =====================================================
+           RESPONSIVIDADE
+        ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                position: absolute;
+                top: 82px;
+                left: 0;
+                width: 100%;
+
+                background: white;
+                padding: 25px;
+
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+
+                box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .hero-photo {
+                height: 480px;
+                width: 390px;
+            }
+
+            .hero-badge {
+                left: calc(50% - 230px);
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-images {
+                max-width: 600px;
+                width: 100%;
+                margin: auto;
+            }
+
+            .features,
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+
+            .cta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                height: 72px;
+            }
+
+            .nav-links {
+                top: 72px;
+            }
+
+            .hero {
+                padding-top: 120px;
+                padding-bottom: 60px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .hero-photo {
+                width: 100%;
+                height: 420px;
+            }
+
+            .hero-badge {
+                left: 5px;
+                bottom: 25px;
+                width: 115px;
+                height: 115px;
+            }
+
+            .hero-badge strong {
+                font-size: 23px;
+            }
+
+            .section {
+                padding: 70px 5%;
+            }
+
+            .features,
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .about-images {
+                min-height: 400px;
+            }
+
+            .about-main-image {
+                width: 88%;
+                height: 380px;
+            }
+
+            .about-small-image {
+                width: 48%;
+                height: 170px;
+            }
+
+            .contact-text h2 {
+                font-size: 38px;
+            }
+
+            .contact-card {
+                padding: 28px 22px;
+            }
+
+            .cta-section {
+                padding-bottom: 70px;
+            }
+
+            .cta {
+                padding: 35px 25px;
+                border-radius: 25px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .footer-brand {
+                grid-column: auto;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         HEADER
+    ===================================================== -->
+
+    <header id="header">
+
+        <nav class="navbar">
+
+            <a href="#inicio" class="logo">
+
+                <div class="logo-symbol">
+                    🍓
+                </div>
+
+                <div class="logo-text">
+                    <strong>Docinho da Tia Lúcia</strong>
+                    <span>Doces artesanais</span>
+                </div>
+
+            </a>
+
+
+            <ul class="nav-links" id="navLinks">
+
+                <li>
+                    <a href="#inicio">Início</a>
+                </li>
+
+                <li>
+                    <a href="#sobre">Sobre nós</a>
+                </li>
+
+                <li>
+                    <a href="#destaques">Destaques</a>
+                </li>
+
+                <li>
+                    <a href="docinhos.html">Docinhos & Sabores</a>
+                </li>
+
+                <li>
+                    <a href="#contato" class="nav-order">Fazer encomenda</a>
+                </li>
+
+            </ul>
+
+
+            <button
+                class="menu-button"
+                id="menuButton"
+                aria-label="Abrir menu">
+                ☰
+            </button>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         HERO / BANNER PRINCIPAL
+    ===================================================== -->
+
+    <main>
+
+        <section class="hero" id="inicio">
+
+            <div class="hero-content">
+
+                <div class="hero-text">
+
+                    <div class="eyebrow">
+                        Feito à mão com carinho
+                    </div>
+
+                    <h1>
+                        Pequenos doces,<br>
+                        <span>grandes momentos.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Docinhos artesanais preparados com carinho,
+                        ingredientes selecionados e aquele sabor especial
+                        que transforma qualquer celebração em uma lembrança
+                        inesquecível.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="docinhos.html" class="btn btn-primary">
+                            Conheça nossos doces
+                            <span>→</span>
+                        </a>
+
+                        <a href="#contato" class="btn btn-secondary">
+                            Fazer uma encomenda
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-image">
+
+                    <!-- Substitua esta imagem pelo banner/foto criado no Canva -->
+
+                    <img
+                        class="hero-photo"
+                        src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=90"
+                        alt="Docinhos artesanais">
+
+                    <div class="hero-badge">
+                        <strong>100%</strong>
+                        <span>feito com<br>carinho</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             APRESENTAÇÃO
+        ================================================= -->
+
+        <section class="section about" id="sobre">
+
+            <div class="section-container">
+
+                <div class="about-grid">
+
+                    <div class="about-images">
+
+                        <img
+                            class="about-main-image"
+                            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85"
+                            alt="Doces artesanais da Tia Lúcia">
+
+                        <img
+                            class="about-small-image"
+                            src="https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=600&q=85"
+                            alt="Docinhos de confeitaria">
+
+                    </div>
+
+
+                    <div class="about-content">
+
+                        <small>Uma história feita de carinho</small>
+
+                        <h2>
+                            Prazer, eu sou a<br>
+                            Tia Lúcia!
+                        </h2>
+
+                        <p>
+                            Tudo começou com o amor por preparar doces para
+                            a família. Com o tempo, esse carinho pela
+                            confeitaria virou uma paixão e os docinhos da
+                            Tia Lúcia começaram a fazer parte também de
+                            festas, aniversários e momentos especiais.
+                        </p>
+
+                        <p>
+                            Hoje, cada encomenda é preparada artesanalmente,
+                            pensando não apenas no sabor, mas também em
+                            transformar cada doce em uma experiência
+                            especial para quem recebe.
+                        </p>
+
+                        <p>
+                            Porque para nós, um bom docinho não é apenas
+                            sobremesa. É carinho em forma de sabor.
+                        </p>
+
+                        <div class="signature">
+                            Com carinho, Tia Lúcia ♥
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             DIFERENCIAIS
+        ================================================= -->
+
+        <section class="section">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <small>Por que escolher a Tia Lúcia?</small>
+
+                    <h2>
+                        Feitos para deixar<br>
+                        tudo mais especial
+                    </h2>
+
+                    <p>
+                        Cada detalhe é pensado para que nossos doces
+                        tenham aquele gostinho especial de feito em casa.
+                    </p>
+
+                </div>
+
+
+                <div class="features">
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+                            ♡
+                        </div>
+
+                        <h3>
+                            Feito com carinho
+                        </h3>
+
+                        <p>
+                            Nossos docinhos são preparados artesanalmente,
+                            com atenção em cada etapa da produção.
+                        </p>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+                            ✦
+                        </div>
+
+                        <h3>
+                            Ingredientes selecionados
+                        </h3>
+
+                        <p>
+                            Buscamos ingredientes de qualidade para entregar
+                            doces saborosos e especiais em cada encomenda.
+                        </p>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon">
+                            ♡
+                        </div>
+
+                        <h3>
+                            Para todos os momentos
+                        </h3>
+
+                        <p>
+                            Aniversários, festas, reuniões familiares ou
+                            simplesmente aquele momento em que bate vontade
+                            de comer um docinho.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             PRODUTOS EM DESTAQUE
+        ================================================= -->
+
+        <section class="section products-section" id="destaques">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <small>Os queridinhos da casa</small>
+
+                    <h2>
+                        Nossos destaques
+                    </h2>
+
+                    <p>
+                        Alguns dos doces mais procurados para deixar
+                        sua comemoração ainda mais gostosa.
+                    </p>
+
+                </div>
+
+
+                <div class="products">
+
+                    <article class="product-card">
+
+                        <div class="product-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1575377427642-087cf684f29d?auto=format&fit=crop&w=700&q=85"
+                                alt="Brigadeiros gourmet">
+
+                            <span class="product-tag">
+                                Mais pedido
+                            </span>
+
+                        </div>
+
+                        <div class="product-info">
+
+                            <h3>
+                                Brigadeiro Gourmet
+                            </h3>
+
+                            <p>
+                                Cremoso, chocolatudo e preparado com
+                                aquele sabor irresistível que todo mundo ama.
+                            </p>
+
+                            <a href="docinhos.html" class="product-link">
+                                Ver sabores →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <article class="product-card">
+
+                        <div class="product-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=700&q=85"
+                                alt="Docinhos de coco">
+
+                            <span class="product-tag">
+                                Clássico
+                            </span>
+
+                        </div>
+
+                        <div class="product-info">
+
+                            <h3>
+                                Beijinho
+                            </h3>
+
+                            <p>
+                                Um clássico da confeitaria brasileira,
+                                delicado, cremoso e cheio de sabor.
+                            </p>
+
+                            <a href="docinhos.html" class="product-link">
+                                Ver sabores →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <article class="product-card">
+
+                        <div class="product-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=85"
+                                alt="Docinhos de chocolate">
+
+                            <span class="product-tag">
+                                Especial
+                            </span>
+
+                        </div>
+
+                        <div class="product-info">
+
+                            <h3>
+                                Docinhos Gourmet
+                            </h3>
+
+                            <p>
+                                Combinações especiais para quem procura
+                                sabores sofisticados e momentos inesquecíveis.
+                            </p>
+
+                            <a href="docinhos.html" class="product-link">
+                                Ver sabores →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <div style="text-align:center; margin-top:40px;">
+
+                    <a href="docinhos.html" class="btn btn-primary">
+                        Ver catálogo completo →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CTA / BANNER
+        ================================================= -->
+
+        <section class="cta-section">
+
+            <div class="cta">
+
+                <div class="cta-content">
+
+                    <small>
+                        Sua comemoração merece um toque especial
+                    </small>
+
+                    <h2>
+                        Docinhos feitos para<br>
+                        celebrar com você.
+                    </h2>
+
+                    <p>
+                        Escolha seus sabores favoritos e entre em contato
+                        para consultar disponibilidade e fazer sua encomenda.
+                    </p>
+
+                </div>
+
+                <a href="#contato" class="btn">
+                    Quero fazer uma encomenda
+                    →
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CONTATO
+        ================================================= -->
+
+        <section class="section contact" id="contato">
+
+            <div class="section-container">
+
+                <div class="contact-grid">
+
+                    <div class="contact-text">
+
+                        <small>
+                            Vamos adoçar seu momento?
+                        </small>
+
+                        <h2>
+                            Entre em contato
+                        </h2>
+
+                        <p>
+                            Gostou dos nossos doces? Fale com a Tia Lúcia
+                            para consultar sabores, quantidades,
+                            disponibilidade e realizar sua encomenda.
+                        </p>
+
+
+                        <div class="contact-list">
+
+                            <div class="contact-item">
+
+                                <div class="contact-icon">
+                                    ☎
+                                </div>
+
+                                <div>
+                                    <strong>Telefone</strong>
+                                    <span>(21) 99999-9999</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="contact-item">
+
+                                <div class="contact-icon">
+                                    @
+                                </div>
+
+                                <div>
+                                    <strong>Instagram</strong>
+                                    <span>@docinhodatialucia</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="contact-item">
+
+                                <div class="contact-icon">
+                                    ●
+                                </div>
+
+                                <div>
+                                    <strong>Atendimento</strong>
+                                    <span>Encomendas sob consulta</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="contact-card">
+
+                        <h3>
+                            Faça sua encomenda ♥
+                        </h3>
+
+                        <p>
+                            Clique no botão abaixo e entre em contato
+                            com a Tia Lúcia para saber mais sobre os
+                            doces disponíveis.
+                        </p>
+
+                        <!-- Troque pelo WhatsApp real -->
+
+                        <a
+                            href="https://wa.me/5521999999999"
+                            target="_blank"
+                            class="btn btn-primary">
+
+                            Falar pelo WhatsApp
+                            →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="footer-top">
+
+                <div class="footer-brand">
+
+                    <a href="#inicio" class="logo">
+
+                        <div class="logo-symbol">
+                            🍓
+                        </div>
+
+                        <div class="logo-text">
+
+                            <strong>
+                                Docinho da Tia Lúcia
+                            </strong>
+
+                            <span>
+                                Doces artesanais
+                            </span>
+
+                        </div>
+
+                    </a>
+
+                    <p>
+                        Docinhos artesanais feitos com carinho para
+                        transformar momentos especiais em lembranças
+                        ainda mais doces.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>
+                        Navegação
+                    </h4>
+
+                    <a href="#inicio">Início</a>
+                    <a href="#sobre">Sobre nós</a>
+                    <a href="#destaques">Destaques</a>
+                    <a href="docinhos.html">Docinhos & Sabores</a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>
+                        Encomendas
+                    </h4>
+
+                    <a href="#contato">Entre em contato</a>
+                    <a href="https://wa.me/5521999999999" target="_blank">
+                        WhatsApp
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <span>
+                    © 2026 Docinho da Tia Lúcia. Todos os direitos reservados.
+                </span>
+
+                <span>
+                    Feito com ♥ para adoçar seus momentos.
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        /* ===============================
+           MENU MOBILE
+        =============================== */
+
+        const menuButton = document.getElementById('menuButton');
+        const navLinks = document.getElementById('navLinks');
+
+        menuButton.addEventListener('click', () => {
+
+            navLinks.classList.toggle('active');
+
+            if (navLinks.classList.contains('active')) {
+                menuButton.textContent = '✕';
+            } else {
+                menuButton.textContent = '☰';
+            }
+
+        });
+
+
+        /* Fecha o menu ao clicar em um link */
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+
+            link.addEventListener('click', () => {
+
+                navLinks.classList.remove('active');
+                menuButton.textContent = '☰';
+
+            });
+
+        });
+
+
+        /* ===============================
+           HEADER AO ROLAR
+        =============================== */
+
+        const header = document.getElementById('header');
+
+        window.addEventListener('scroll', () => {
+
+            if (window.scrollY > 40) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+        });
+
+
+        /* ===============================
+           ANIMAÇÃO AO ENTRAR NA TELA
+        =============================== */
+
+        const observer = new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.12
+            }
+
+        );
+
+
+        document
+            .querySelectorAll('.feature-card, .product-card, .about-content, .contact-card')
+            .forEach(element => {
+
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(25px)';
+                element.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+
+                observer.observe(element);
+
+            });
+
+
+        /* ===============================
+           SCROLL SUAVE
+        =============================== */
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+            anchor.addEventListener('click', function (event) {
+
+                const target = document.querySelector(this.getAttribute('href'));
+
+                if (target) {
+
+                    event.preventDefault();
+
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
+```
